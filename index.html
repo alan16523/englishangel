@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Last Echo of Christmas — Gallery Exhibit</title>
+  <link rel="canonical" href="https://tu-usuario.github.io/christmas-project/">
+  <meta property="og:url" content="https://tu-usuario.github.io/christmas-project/">
+  <meta property="og:title" content="The Last Echo of Christmas — Gallery Exhibit">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e1310;
+      --card-bg: rgba(22, 30, 25, 0.85);
+      --accent-gold: #d4af37;
+      --accent-moss: #5c7a62;
+      --text-main: #e6ece8;
+      --text-muted: #9eb0a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1b2820 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 18px;
+      line-height: 1.7;
+    }
+
+    .exhibit-container {
+      max-width: 720px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid rgba(92, 122, 98, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-badge {
+      background: rgba(92, 122, 98, 0.2);
+      color: var(--accent-gold);
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 10px;
+      border-bottom: 1px solid rgba(92, 122, 98, 0.25);
+      font-weight: 600;
+    }
+
+    .image-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .image-wrapper:hover img {
+      transform: scale(1.03);
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(10, 14, 12, 0.95));
+      padding: 25px 20px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .content {
+      padding: 30px 28px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.9rem;
+      color: #f3f7f4;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      color: var(--accent-gold);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .story-box {
+      border-left: 3px solid var(--accent-moss);
+      padding-left: 18px;
+      margin-bottom: 26px;
+    }
+
+    .story-box p {
+      margin-bottom: 14px;
+      font-size: 1.03rem;
+      color: var(--text-main);
+    }
+
+    .highlight {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .ai-section {
+      background: rgba(14, 19, 16, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+
+    .ai-section h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .ai-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .ai-section li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .ai-section li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--accent-moss);
+    }
+
+    .domain-bar {
+      margin-top: 20px;
+      background: rgba(92, 122, 98, 0.12);
+      border: 1px dashed rgba(92, 122, 98, 0.5);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .domain-info {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .domain-info a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .domain-info a:hover {
+      text-decoration: underline;
+    }
+
+    .copy-btn {
+      background: var(--accent-moss);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #48634d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(92, 122, 98, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="exhibit-container">
+    <div class="header-badge">TSU4 Final Project • Gallery of Possibilities</div>
+
+    <div class="image-wrapper">
+      <img src="arbol.jpg" alt="Post-Apocalyptic Christmas Tree covered in cobwebs and moss">
+      <div class="image-caption">Exhibit #01 — "The Silent Pine" (Concept Art generated with AI)</div>
+    </div>
+
+    <div class="content">
+      <h1>The Last Echo of Christmas</h1>
+      <span class="subtitle">A Post-Apocalyptic Vision of Peace &amp; Memory</span>
+
+      <div class="story-box">
+        <p>
+          In the future, after years of war, the planet <span class="highlight">may</span> finally be at peace, and the Earth <span class="highlight">might</span> remain in silence for many more years. In this quiet world, humanity <span class="highlight">will</span> become just an echo in time, leaving behind a great pine tree decorated with <span class="highlight">all of</span> its bright, colorful ornaments and lights—lights that <span class="highlight">will</span> never turn on again.
+        </p>
+        <p>
+          <span class="highlight">None</span> of the people <span class="highlight">will</span> return to celebrate, so this worn tree <span class="highlight">will</span> remain <span class="highlight">to preserve</span> our final memory. <span class="highlight">Most of all</span>, it <span class="highlight">will</span> stand as a symbol <span class="highlight">to remind</span> the universe of the last time humanity gathered in peace, simply waiting for its grand finale.
+        </p>
+      </div>
+
+      <div class="ai-section">
+        <h2>How AI Was Used in This Exhibit</h2>
+        <ul>
+          <li>Used AI <strong>to generate</strong> the visual concept of the abandoned Christmas tree inspired by <em>The Last of Us</em>.</li>
+          <li>Used AI <strong>to translate</strong> the narrative and <strong>to verify</strong> English grammar structures.</li>
+          <li>Used GitHub Pages &amp; a QR generator <strong>to create</strong> an interactive digital gallery experience.</li>
+        </ul>
+      </div>
+
+      <div class="domain-bar">
+        <div class="domain-info">
+          🌐 Official Exhibit URL:<br>
+          <a id="exhibit-link" href="https://tu-usuario.github.io/christmas-project/" target="_blank">
+            https://tu-usuario.github.io/christmas-project/
+          </a>
+        </div>
+        <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+      </div>
+    </div>
+
+    <footer>
+      Thank you for visiting this panel. • Visions of Christmas
+    </footer>
+  </main>
+
+  <script>
+    function copyLink() {
+      const url = document.getElementById('exhibit-link').href;
+      navigator.clipboard.writeText(url);
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy Link', 2000);
+    }
+  </script>
+
+</body>
+</html>
